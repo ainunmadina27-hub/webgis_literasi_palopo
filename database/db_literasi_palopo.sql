@@ -1,0 +1,67 @@
+-- Database Schema & Seed Data untuk Proyek UAS 13 Web Design
+-- Direktori Digital & Peta Sebaran Ruang Literasi Kota Palopo
+-- Kompatibel dengan Laragon (MySQL / MariaDB)
+
+CREATE DATABASE IF NOT EXISTS `db_literasi_palopo` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `db_literasi_palopo`;
+
+DROP TABLE IF EXISTS `titik_literasi`;
+CREATE TABLE `titik_literasi` (
+  `id_literasi` VARCHAR(50) NOT NULL,
+  `nama_ruang_literasi` VARCHAR(255) NOT NULL,
+  `kategori_literasi` ENUM('Taman Baca/TBM', 'Perpustakaan', 'Pojok Baca Publik', 'Komunitas Literasi') NOT NULL,
+  `kecamatan` VARCHAR(100) NOT NULL,
+  `latitude` DECIMAL(10, 6) NOT NULL,
+  `longitude` DECIMAL(10, 6) NOT NULL,
+  `akses_kunjungan` ENUM('Terbuka Umum', 'Terbuka dengan Jadwal', 'Terbatas Anggota/Civitas') NOT NULL,
+  `fokus_koleksi_kegiatan` TEXT NOT NULL,
+  `jadwal_operasional` VARCHAR(255) NOT NULL,
+  `url_foto_suasana` TEXT,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_literasi`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `titik_literasi` (`id_literasi`, `nama_ruang_literasi`, `kategori_literasi`, `kecamatan`, `latitude`, `longitude`, `akses_kunjungan`, `fokus_koleksi_kegiatan`, `jadwal_operasional`, `url_foto_suasana`) VALUES
+('LIT-PLP-Kelompok_1-001', 'Taman Baca Idaman Kota Palopo', 'Taman Baca/TBM', 'Wara', -2.990991, 120.199778, 'Terbuka Umum', 'Kegiatan terbuka', 'Setiap Hari/24 jam', 'https://drive.google.com/file/d/1nQR5XL0AZOI-QwsPzoI6o-dhNNRjlIGI/view?usp=drivesdk'),
+('LIT-PLP-kelompok_1-002', 'Perpustakaan Opu Dg. Risaju', 'Perpustakaan', 'Wara Utara', -2.990416, 120.193314, 'Terbuka Umum', 'buku cerita anak, contoh dongeng', 'senin -jumat , 7.30-16.00', 'https://drive.google.com/file/d/1TMSHN7SN3xpUOnGoXaKtrdrGTnZdljTM/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-004', 'Gedung Layanan Perpustakaan Kota Palopo', 'Perpustakaan', 'Wara', -3.009009, 120.201759, 'Terbuka Umum', 'Jenis bacaan: Karya Umum, Agama, Ilmu Sosial, Bahasa, Sains, Ilmu Terapan, Filsafat & Psikologi, Sejarah, Geografi & Biografi, Kesastraan', 'Senin-Jumat/ jam 8.00-16.00', 'https://drive.google.com/file/d/1B__4W1p_A84cnQ64Tm86NH2LqWJQAcWC/view?usp=drivesdk'),
+('LIT-PLP-kelompok_1-008', 'Perpustakaan Salobulo Bersinar', 'Perpustakaan', 'Wara Utara', -2.985993, 120.184843, 'Terbuka Umum', 'pengajian lansia, dirosa', 'senin-jumat/08.00-17.00', 'https://drive.google.com/file/d/1rG24mwmlQ0TdaFep49XSjKf5Wuztc6RR/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-009', 'Perpustakaan Universitas Islam negeri', 'Perpustakaan', 'Bara', -2.970792, 120.187457, 'Terbuka dengan Jadwal', 'Jenis bacaannya beragam, ada tentang Islam, ekonomi, psikologi, agama, Al Qur''an dan ilmu yang berkaitan', 'Senin-Jumat 07.45-17.00', 'https://drive.google.com/file/d/18_iYRttDXL779fL9rqNRbwj5pMhZfAuT/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-010', 'Perpustakaan Universitas Islam Negeri', 'Perpustakaan', 'Bara', -2.970792, 120.187457, 'Terbuka dengan Jadwal', 'Jenis bacaannya beragam, ada tentang Islam, ekonomi, psikologi, agama, Al Qur''an dan ilmu yang berkaitan', 'Senin-Jumat 07.45-17.00', 'https://drive.google.com/file/d/1FkNMQxhejVLIlk3Y6mnMObeC5mUTkOiI/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-011', 'Perpustakaan Kampus 1 Universitas Cokroaminoto Palopo', 'Perpustakaan', 'Wara', -3.006001, 120.197435, 'Terbuka Umum', 'Ilmu pengetahuan alam, Matematika, Terminologi, dan Bilingual, linguistik (bahasa Indonesia), Ilmu umum dan komputer, Organisasi umum, Perpustakaan dan ilmu informasi, Jurnalisme, Filsafat logika, Konseling etika dan filsafat moral, filsafat barat modern, Mitos keagamaan, Teologi sosial, Filsafat dan teori agama, Agama islam, Fisika kimia ilmu bumi, Biologi, Ilmu tumbuhan dan tanaman, ilmu hewan, Aneka ragam teknologi dan ilmu terapan, Manajemen, Kesejahteraan rumah tangga, Teknologi kimia, Teknologi biologi, Pendidikan, Seni perkotaan dan pertanaman, arsitektur menggambarkan dan seni dekorasi, seni musik, olahraga dan seni, teori kesusastraan dan retrorika, kesusastraan Indonesia, teori ilmu sejarah, geografi dan perjalanan, geografis dan silsilah, sejarah umum, ilmu umum dan komputer, skripsi informatika, skripsi pendidikan Biologi, skripsi pendidikan matematika, skripsi pendidikan bahasa Inggris, tesis pendidikan matematika, skripsi pendidikan ppkn, skripsi bahasa Indonesia', 'Hari Senin-Jumat pukul 08:00-16:00, hari sabtu pukul 08:00-12:00', 'https://drive.google.com/file/d/10smwbLpvRgyEYGyk1ZZbUKxlX177x3FV/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-012', 'Perpustakaan Wecudai', 'Perpustakaan', 'Wara', -3.006171, 120.195884, 'Terbuka Umum', 'Jeni bacaan: Novel, buku baca anak, Umum, Filsafat, dll', 'Senin-Kamis/Jam 08.00-15.0 Jumat: 08.00-16.00', 'https://drive.google.com/file/d/1FogpAbuKe_OXPeEj_oBGPskZOwY-4ftU/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-013', 'Perpustakaan SMAN 1 Palopo', 'Perpustakaan', 'Wara Timur', -2.993921, 120.188159, 'Terbatas Anggota/Civitas', 'Biologi, Kimia, Fisika, Sastra, Agama, Bahasa Indonesia/Inggris, PPKN, DLL', 'Hari senin sampai jumat, jam 7.15 sampai 15.30', 'https://drive.google.com/file/d/1x5-aD78TIne2mYHog6V6cbtAE2xYCA9q/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-014', 'Perpustakaan I La Galigo Universitas Andi Jemma', 'Perpustakaan', 'Wara', -3.011409, 120.198238, 'Terbuka Umum', 'Jenis bacaan: umum, ekonomi, manajemen, dll', 'Senin-Jumat/08.00-16.00', 'https://drive.google.com/file/d/15QaMI051wFNlUmjC5n6HB0qjcpE1tlxU/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-015', 'Perpustakaan SMPN 7 PALOPO', 'Perpustakaan', 'Wara Timur', -2.993102, 120.186909, 'Terbatas Anggota/Civitas', 'Kimia, Fisika, Biologi, PPKN, Bahasa Indonesia/Inggris, DLL', 'Senin sampai minggu/ dari jam 07.15-15.30 WITA', 'https://drive.google.com/file/d/1YUQuD_i2pEWUCBpgYIYFYrQWXWXa8XVZ/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-016', 'Pondok Pesantren Modern Datok Sulaiman Bagian Putri Palopo', 'Perpustakaan', 'Wara', -3.012244, 120.199124, 'Terbatas Anggota/Civitas', 'Jenis bacaan: Al-Qur''an, Ilmu Tajwid, Kitab Kuning, Kita Klasik, Bahasa,dll', 'Senin-Jumat/ 08.00-15.30', 'https://drive.google.com/file/d/10NLsMGlJGiCR7tP-eAxEelJYnbS3NiJn/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-017', 'Perpustakaan SMPN 3 palopo', 'Perpustakaan', 'Wara Timur', -2.983327, 120.193348, 'Terbuka dengan Jadwal', 'Buku pelajaran', 'Senin-kamis (7:30-14:30) jumat (7:30-11:30)', 'https://drive.google.com/file/d/135Uc7yBej6OZzVwRZu2Cr_dia6q0cIOr/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-018', 'Perpustakaan SMPN 1 PALOPO', 'Perpustakaan', 'Wara Timur', -2.995077, 120.187412, 'Terbatas Anggota/Civitas', 'Buku pelajaran,fisika kimia biologi,BHS, Indonesian, inggris,dll', 'Senin-Jumat 07.45-16.00', 'https://drive.google.com/file/d/1yGUX7uC0ElgfJ_LJLMw5_5dj4Z5fHfKO/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-019', 'SMA NEGERI 5 PALOPO', 'Perpustakaan', 'Wara Selatan', -3.025516, 120.201603, 'Terbatas Anggota/Civitas', 'Jenis Bacaan: Bahasa Indonesia, Bahasa Inggris, Matematika, Ekonomi, Geografi, Fisika, Kimia, Agama, dll', 'Senin-Jumat/ 07.30-15.30', 'https://drive.google.com/file/d/1pyumOBtj488-7nXy0XNSRUssTUjtRx7_/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-020', 'SMPN 4 palopo', 'Perpustakaan', 'Wara Timur', -3.006975, 120.202814, 'Terbuka dengan Jadwal', 'Buku pelajaran', 'Senin-jumat (7:00-14:00) sabtu (7:00-13:00', 'https://drive.google.com/file/d/1dFa9u-1CQ89wcGaqUVqbj6e-2hdxa6FN/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-021', 'SMP NEGERI 10 PALOPO', 'Perpustakaan', 'Wara Selatan', -3.032985, 120.211194, 'Terbatas Anggota/Civitas', 'Jenis Bacaan: Bahasa Indonesia, Bahasa Inggris, Matematika, Ekonomi, Geografi, Fisika, Kimia, Agama, dll', 'Senin-Jumat/ 08.00-15.30', 'https://drive.google.com/file/d/12Tm7rDpknPlR-ap2qGYaSKTnCTxfWstD/view?usp=drivesdk'),
+('LIT-PLP-kelompok_1-022', 'Perpustakaan SMAN 6 PALOPO', 'Perpustakaan', 'Wara Barat', -2.997147, 120.187244, 'Terbatas Anggota/Civitas', 'Buku pelajaran, buku fiksi dan nonfiksi, referensi, serta kegiatan membaca dan peminjaman buku siswa', 'senin -jumat , 7.30-16.00', 'https://drive.google.com/file/d/1GvdqYvGHra-q3griwt1MfKJASveK38jC/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-023', 'Perpustakaan Smpn 2 Palopo', 'Perpustakaan', 'Wara Barat', -2.998409, 120.187221, 'Terbatas Anggota/Civitas', 'Kimia, Fisika, Biologi, Ppkn, Agama, Bahasa Indonesia/Inggris, DLL', 'Hari senin sampai Jumat, pukul 07.15 sampai 15.00', 'https://drive.google.com/file/d/10YgfpWJic7HmYHUA9HLQlQWFeByvCVFp/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-024', 'Perpustakaan SMK 1 palopo', 'Perpustakaan', 'Wara Utara', -2.993596, 120.185674, 'Terbatas Anggota/Civitas', 'Fokus belajar Kimia,fisika,biologi, bahasa Indonesia, inggris,dll', 'Senin-Jumat 07.45-17.00', 'https://drive.google.com/file/d/1q8-7ZeVmsknN054VWtC_L9fqTjcweqND/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-025', 'SMK NEGERI 4 PALOPO', 'Perpustakaan', 'Wara Selatan', -3.03694, 120.21911, 'Terbuka dengan Jadwal', 'Jenis bacaan:  Matematika, Bahasa Indonesia, Sejarah,  buku mata pelajaran kejuaraan, kamus, novel', 'Senin-Jumat/ 08.00-15.30', 'https://drive.google.com/file/d/1BygTgY9_g8jnn4w74x1h3jGR0sLSJPtl/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-026', 'SMA IT INSAN MADANI PALOPO', 'Perpustakaan', 'Wara Selatan', -3.033943, 120.22103, 'Terbatas Anggota/Civitas', 'Jenis Bacaan: Bahasa Indonesia, Bahasa Inggris, Matematika, Ekonomi, Geografi, Fisika, Kimia, Agama, dll', 'Senin-Jumat/ 08.00-15.30', 'https://drive.google.com/file/d/1Aqt62DyKugLRd04Ilr_4avpLN1dhUIXK/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-027', 'Perpustakaan Universitas Muhammadiyah Palopo', 'Perpustakaan', 'Wara Selatan', -3.019904, 120.208918, 'Terbuka Umum', 'Jenis Bacaan: Karya tulis ilmiah, skripsi, prosiding, jurnal, kamus, kesehatan, ekonomi, bisnis, manajemen, dll', 'Senin-Sabtu/ 08.00-15.30', 'https://drive.google.com/file/d/10FopBJE6-2hNyh9uooAPfq5znbH3TCyu/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-028', 'Ruang Baca', 'Pojok Baca Publik', 'Wara', -3.005867, 120.187371, 'Terbuka Umum', 'Novel, Komik,', 'Setiap Hari pukul 07.00 sampai 23.00 WITA', 'https://drive.google.com/file/d/1IGZ1LteyehTJhoGIeZD4Jz-nbMWSR_yL/view?usp=drivesdk'),
+('LIT-PLP-kelompok_1-029', 'Perpustakaan MAN KOTA PALOPO', 'Perpustakaan', 'Wara Barat', -2.969471, 120.181764, 'Terbatas Anggota/Civitas', 'Buku pelajaran, buku fiksi dan nonfiksi, referensi, serta kegiatan membaca dan peminjaman buku siswa', 'senin -jumat , 7.30-16.00', 'https://drive.google.com/file/d/1ei9x-ZaBFgEFBt_kQJvVVnKBrRcgzb87/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-030', 'Perpustakaan Universitas Cokroaminoto Palopo Kampus 3', 'Perpustakaan', 'Wara', -3.00828, 120.198517, 'Terbuka Umum', 'Jenis bacaan: Pedagogi, Psikologi, Pembelajaran SD, Linguistik, Karya Sastra, Skripsi', 'Senin-Sabtu/ 08.00-15.30', 'https://drive.google.com/file/d/1tAFVGXDAXrRVbgJoMT3C7lctykDZ45Ud/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-032', 'Perpustakaan SDN. 47 Tompotikka', 'Perpustakaan', 'Wara', -3.010645, 120.201915, 'Terbuka dengan Jadwal', 'Buku pendidikan, buku cerita, dll', 'Hari Senin-Jumat pukul 06:30-15:00', 'https://drive.google.com/file/d/1Zv4XkLhN9pjKLMDOzh5RGr5Qm_M_8N4V/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-033', 'Perpustakaan UPT SMKN 2 Palopo', 'Perpustakaan', 'Bara', -2.969034, 120.179487, 'Terbatas Anggota/Civitas', 'Kimia, Fisika, Biologi, Ppkn, Agama, Bahasa Indonesia/Inggris, DLL', 'Hari senin sampai Jumat, pukul 07.00 sampai 16.00 Wita', 'https://drive.google.com/file/d/1skL_9xniv4shaILroBm8NHKngpqKuwGC/view?usp=drivesdk'),
+('LIT-PLP-kelompok_1-034', 'Perpustakaan SMAN 4 PALOPO', 'Perpustakaan', 'Bara', -2.967867, 120.184841, 'Terbatas Anggota/Civitas', 'Buku pelajaran, serta kegiatan membaca dan peminjaman buku siswa', 'senin -jumat , 07.00-16.00', 'https://drive.google.com/file/d/1Ki6o7XRg9lpxMHUbaCDzQTEx99W7MYWH/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-036', 'Perpustakaan SMAN 2 Palopo', 'Perpustakaan', 'Bara', -2.952329, 120.1815, 'Terbatas Anggota/Civitas', 'Kimia, Fisika, Biologi, Ppkn, Agama, Bahasa Indonesia/Inggris, DLL', 'Hari senin sampai Jumat, pukul 07.15 sampai 15.00', 'https://drive.google.com/file/d/1FnIM9mUlniV3SBBs9oqZokwMR27j6NlS/view?usp=drivesdk'),
+('LIT-PLP-kelompok_1-038', 'Perpustakaan MAN KOTA PALOPO', 'Perpustakaan', 'Bara', -2.969323, 120.181792, 'Terbatas Anggota/Civitas', 'Buku pelajaran, buku fiksi dan nonfiksi, referensi, serta kegiatan membaca dan peminjaman buku siswa', 'senin -jumat , 07.00-16.00', 'https://drive.google.com/file/d/178KBrPZZ3S6X3lwzqkLGakqyxsaX51la/view?usp=drivesdk'),
+('LIT-PLP-Kelompok_1-039', 'Lapar Baca Pengurus Komisariat PMII UIN PALOPO', 'Komunitas Literasi', 'Wara', -2.961084, 120.18601, 'Terbatas Anggota/Civitas', 'Sastra Indonesia, Geopolitik, Sejarah Indonesia,  Pendidikan Agama, Hukum KUHP,  Novel, DLL', 'Setiap Hari, 24 jam', 'https://drive.google.com/file/d/1zcHriWjvwc0ECTnIoKrRshy6axYB0jie/view?usp=drivesdk');
+
+DROP TABLE IF EXISTS `evaluasi_sus`;
+CREATE TABLE `evaluasi_sus` (
+  `id_responden` INT AUTO_INCREMENT PRIMARY KEY,
+  `nama_responden` VARCHAR(150) NOT NULL,
+  `peran_responden` VARCHAR(100) NOT NULL,
+  `q1` TINYINT NOT NULL, `q2` TINYINT NOT NULL, `q3` TINYINT NOT NULL, `q4` TINYINT NOT NULL, `q5` TINYINT NOT NULL,
+  `q6` TINYINT NOT NULL, `q7` TINYINT NOT NULL, `q8` TINYINT NOT NULL, `q9` TINYINT NOT NULL, `q10` TINYINT NOT NULL,
+  `skor_sus` DECIMAL(5,2) NOT NULL,
+  `submitted_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

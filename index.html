@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Beranda &amp; Peta Titik Literasi — Literasi Palopo</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="w nav">
+    <a class="brand" href="index.html">
+      <span class="logo" aria-hidden="true">📚</span>
+      <span>Literasi Palopo</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:6px">
+      <nav class="menu" id="mn" aria-label="Menu utama">
+        <a href="index.html" class="on" aria-current="page">Beranda & Peta</a>
+        <a href="katalog-literasi.html">Katalog</a>
+        <a href="statistik-literasi.html">Statistik & Ekspor</a>
+        <a href="tambah-literasi.html">+ Tambah Titik & Uji SUS</a>
+      </nav>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Ganti tema terang atau gelap" title="Mode Terang/Gelap">🌓</button>
+      <button class="burger" id="bg" type="button" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="w ph">
+    <h1>Peta Sebaran Ruang Literasi Kota Palopo</h1>
+    <p>Direktori digital taman baca masyarakat (TBM), perpustakaan, pojok baca publik, dan komunitas literasi di 9 kecamatan Kota Palopo.</p>
+    <div class="btns" style="margin-top:18px">
+      <a class="btn b1" href="katalog-literasi.html">Jelajahi Katalog Lengkap</a>
+      <a class="btn b2" href="tambah-literasi.html">+ Kontribusi Titik Baru</a>
+    </div>
+  </div>
+</section>
+
+<main class="w sec">
+  <div class="lab">Ringkasan Dataset Lapangan</div>
+  <div class="pill">Statistik Ruang Literasi Terdata</div>
+
+  <div class="stats-4" style="margin-bottom:24px">
+    <div class="stat t-b">
+      <div class="ic" aria-hidden="true">📍</div>
+      <div><b>Total Titik</b><small>9 Kecamatan Palopo</small></div>
+      <div class="n" id="stat-total">0</div>
+    </div>
+    <div class="stat t-b">
+      <div class="ic" aria-hidden="true">🏛️</div>
+      <div><b>Perpustakaan</b><small>Umum, Kampus &amp; Sekolah</small></div>
+      <div class="n" id="stat-perpus">0</div>
+    </div>
+    <div class="stat t-g">
+      <div class="ic" aria-hidden="true">🌳</div>
+      <div><b>Taman Baca / TBM</b><small>Ruang Baca Masyarakat</small></div>
+      <div class="n" id="stat-tbm">0</div>
+    </div>
+    <div class="stat t-o">
+      <div class="ic" aria-hidden="true">✨</div>
+      <div><b>Pojok Baca &amp; Komunitas</b><small>Publik &amp; Komunitas Baca</small></div>
+      <div class="n" id="stat-pojok-komunitas">0</div>
+    </div>
+  </div>
+
+  <!-- Filter Peta -->
+  <div class="chips" role="group" aria-label="Filter kategori peta">
+    <button class="chip all on" data-c="all" type="button">Semua Kategori</button>
+    <button class="chip t-b" data-c="Perpustakaan" type="button"><i class="c-b"></i>Perpustakaan</button>
+    <button class="chip t-g" data-c="Taman Baca/TBM" type="button"><i class="c-g"></i>Taman Baca/TBM</button>
+    <button class="chip t-o" data-c="Pojok Baca Publik" type="button"><i class="c-o"></i>Pojok Baca Publik</button>
+    <button class="chip t-p" data-c="Komunitas Literasi" type="button"><i class="c-p"></i>Komunitas Literasi</button>
+    <select class="sel" id="map-filter-kec" aria-label="Filter kecamatan pada peta">
+      <option value="">Semua Kecamatan</option>
+    </select>
+  </div>
+
+  <!-- Peta Interaktif Leaflet.js -->
+  <div class="panel">
+    <div class="ph2">
+      <span>🗺️ Peta Interaktif Sebaran Titik Literasi Kota Palopo</span>
+      <small id="map-visible-count">Memuat peta...</small>
+    </div>
+    <div id="leaflet-map"></div>
+    <div class="legend">
+      <b>Legenda Pin:</b>
+      <span><i class="c-b"></i> Perpustakaan</span>
+      <span><i class="c-g"></i> Taman Baca / TBM</span>
+      <span><i class="c-o"></i> Pojok Baca Publik</span>
+      <span><i class="c-p"></i> Komunitas Literasi</span>
+    </div>
+  </div>
+</main>
+
+<section class="cta">
+  <div class="w">
+    <div>
+      <h2>Punya data ruang baca baru di Kota Palopo?</h2>
+      <p>Bantu lengkapi pemetaan literasi Kota Palopo dan ikuti evaluasi kenyamanan antarmuka (SUS).</p>
+    </div>
+    <a class="btn b3" href="tambah-literasi.html">Tambah Titik &amp; Isi Uji SUS &rarr;</a>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <strong>Literasi Palopo 2026</strong> · Direktori Digital &amp; WebGIS Pemetaan Ruang Literasi Kota Palopo
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

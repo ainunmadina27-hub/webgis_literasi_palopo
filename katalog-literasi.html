@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Katalog Ruang Literasi — Literasi Palopo</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<header>
+  <div class="w nav">
+    <a class="brand" href="index.html">
+      <span class="logo" aria-hidden="true">📚</span>
+      <span>Literasi Palopo</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:6px">
+      <nav class="menu" id="mn" aria-label="Menu utama">
+        <a href="index.html">Beranda & Peta</a>
+        <a href="katalog-literasi.html" class="on" aria-current="page">Katalog</a>
+        <a href="statistik-literasi.html">Statistik & Ekspor</a>
+        <a href="tambah-literasi.html">+ Tambah Titik & Uji SUS</a>
+      </nav>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Ganti tema terang atau gelap" title="Mode Terang/Gelap">🌓</button>
+      <button class="burger" id="bg" type="button" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="w ph">
+    <h1>Katalog Ruang Literasi &amp; Komunitas Baca</h1>
+    <p>Cari dan saring taman baca, perpustakaan terbuka, pojok baca publik, dan komunitas literasi di seluruh Kota Palopo.</p>
+  </div>
+</section>
+
+<main class="w sec">
+  <div class="filter-bar">
+    <div class="search">
+      <span aria-hidden="true">🔍</span>
+      <input id="filter-search" type="search" placeholder="Cari nama ruang literasi, koleksi buku, atau ID..." aria-label="Cari ruang literasi">
+    </div>
+    <select id="filter-kecamatan" aria-label="Filter berdasarkan kecamatan">
+      <option value="">Semua Kecamatan</option>
+    </select>
+    <select id="filter-kategori" aria-label="Filter berdasarkan kategori">
+      <option value="">Semua Kategori</option>
+      <option value="Perpustakaan">Perpustakaan</option>
+      <option value="Taman Baca/TBM">Taman Baca/TBM</option>
+      <option value="Pojok Baca Publik">Pojok Baca Publik</option>
+      <option value="Komunitas Literasi">Komunitas Literasi</option>
+    </select>
+    <select id="filter-akses" aria-label="Filter berdasarkan akses kunjungan">
+      <option value="">Semua Akses</option>
+      <option value="Terbuka Umum">Terbuka Umum</option>
+      <option value="Terbuka dengan Jadwal">Terbuka dengan Jadwal</option>
+      <option value="Terbatas Anggota/Civitas">Terbatas Anggota/Civitas</option>
+    </select>
+    <button class="btn b3" id="filter-reset" type="button" style="height:44px;padding:0 16px">Reset</button>
+  </div>
+
+  <div class="sm" id="katalog-count" style="font-weight:600">Memuat data katalog...</div>
+
+  <div class="grid" id="katalog-grid"></div>
+</main>
+
+<footer>
+  <div class="w">
+    <strong>Literasi Palopo 2026</strong> · Direktori Digital &amp; WebGIS Pemetaan Ruang Literasi Kota Palopo
+  </div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/app.js?v=2"></script>
+</body>
+</html>

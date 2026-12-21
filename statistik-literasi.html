@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dasbor Statistik &amp; Ekspor Dataset — Literasi Palopo</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="w nav">
+    <a class="brand" href="index.html">
+      <span class="logo" aria-hidden="true">📚</span>
+      <span>Literasi Palopo</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:6px">
+      <nav class="menu" id="mn" aria-label="Menu utama">
+        <a href="index.html">Beranda & Peta</a>
+        <a href="katalog-literasi.html">Katalog</a>
+        <a href="statistik-literasi.html" class="on" aria-current="page">Statistik & Ekspor</a>
+        <a href="tambah-literasi.html">+ Tambah Titik & Uji SUS</a>
+      </nav>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Ganti tema terang atau gelap" title="Mode Terang/Gelap">🌓</button>
+      <button class="burger" id="bg" type="button" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="w ph">
+    <h1>Dasbor Sebaran Ruang Literasi &amp; Ekspor Data</h1>
+    <p>Visualisasi distribusi ruang baca di 9 kecamatan Kota Palopo serta unduhan Master Dataset sesuai Kamus Data Baku.</p>
+    <div class="btns" style="margin-top:18px">
+      <button class="btn b1" id="btn-export-csv" type="button">📥 Export Dataset (.CSV)</button>
+      <button class="btn b2" id="btn-export-json" type="button">📥 Export Dataset (.JSON)</button>
+    </div>
+  </div>
+</section>
+
+<main class="w sec">
+  <div class="chart-grid">
+    <div class="chart-box">
+      <h2 class="h4">Sebaran Titik Literasi per Kecamatan (9 Kecamatan Palopo)</h2>
+      <div class="chart-wrap">
+        <canvas id="chart-kecamatan"></canvas>
+      </div>
+    </div>
+    <div class="chart-box">
+      <h2 class="h4">Proporsi Kategori Ruang Literasi</h2>
+      <div class="chart-wrap">
+        <canvas id="chart-kategori"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+    <div>
+      <div class="lab">Standar Skema Dataset Riset</div>
+      <h2 style="margin:2px 0 0;color:var(--navy)">Tabel Pratinjau Kamus Data Baku</h2>
+    </div>
+    <span class="badge t-b" id="table-total-badge">0 Baris Data</span>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>id_literasi</th>
+          <th>nama_ruang_literasi</th>
+          <th>kategori_literasi</th>
+          <th>kecamatan</th>
+          <th>latitude</th>
+          <th>longitude</th>
+          <th>akses_kunjungan</th>
+          <th>fokus_koleksi_kegiatan</th>
+          <th>jadwal_operasional</th>
+        </tr>
+      </thead>
+      <tbody id="dataset-tbody"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  <div class="w">
+    <strong>Literasi Palopo 2026</strong> · Direktori Digital &amp; WebGIS Pemetaan Ruang Literasi Kota Palopo
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

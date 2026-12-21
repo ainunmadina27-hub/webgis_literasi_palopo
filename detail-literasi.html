@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Detail Ruang Literasi — Literasi Palopo</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="w nav">
+    <a class="brand" href="index.html">
+      <span class="logo" aria-hidden="true">📚</span>
+      <span>Literasi Palopo</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:6px">
+      <nav class="menu" id="mn" aria-label="Menu utama">
+        <a href="index.html">Beranda & Peta</a>
+        <a href="katalog-literasi.html" class="on" aria-current="page">Katalog</a>
+        <a href="statistik-literasi.html">Statistik & Ekspor</a>
+        <a href="tambah-literasi.html">+ Tambah Titik & Uji SUS</a>
+      </nav>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Ganti tema terang atau gelap" title="Mode Terang/Gelap">🌓</button>
+      <button class="burger" id="bg" type="button" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="w ph">
+    <div class="crumb"><a href="index.html">Beranda</a> / <a href="katalog-literasi.html">Katalog</a> / Detail Titik</div>
+    <h1 id="detail-hero-title">Detail Titik Literasi</h1>
+    <p id="detail-hero-sub">Memuat informasi ruang baca...</p>
+  </div>
+</section>
+
+<main class="w sec">
+  <div style="margin-bottom:16px">
+    <a class="ab" href="katalog-literasi.html">&larr; Kembali ke Katalog</a>
+  </div>
+  <div id="detail-container"></div>
+</main>
+
+<footer>
+  <div class="w">
+    <strong>Literasi Palopo 2026</strong> · Direktori Digital &amp; WebGIS Pemetaan Ruang Literasi Kota Palopo
+  </div>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

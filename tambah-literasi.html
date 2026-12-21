@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kontribusi Titik &amp; Uji SUS — Literasi Palopo</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="w nav">
+    <a class="brand" href="index.html">
+      <span class="logo" aria-hidden="true">📚</span>
+      <span>Literasi Palopo</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:6px">
+      <nav class="menu" id="mn" aria-label="Menu utama">
+        <a href="index.html">Beranda & Peta</a>
+        <a href="katalog-literasi.html">Katalog</a>
+        <a href="statistik-literasi.html">Statistik & Ekspor</a>
+        <a href="tambah-literasi.html" class="on" aria-current="page">+ Tambah Titik & Uji SUS</a>
+      </nav>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Ganti tema terang atau gelap" title="Mode Terang/Gelap">🌓</button>
+      <button class="burger" id="bg" type="button" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="w ph">
+    <h1>Formulir Kontribusi Titik Literasi &amp; Uji SUS</h1>
+    <p>Tambahkan titik ruang baca baru menggunakan Geolocation GPS serta bantu evaluasi kenyamanan antarmuka website.</p>
+  </div>
+</section>
+
+<main class="w sec stack">
+  <!-- BAGIAN A: FORMULIR KONTRIBUSI TITIK LITERASI -->
+  <section class="box">
+    <span class="lbl">Bagian A · Crowdsourcing Dataset</span>
+    <h2>Formulir Penambahan Titik Literasi Baru</h2>
+    <p class="sm" style="margin-bottom:16px">Atribut isian mengikuti Kamus Data Baku Proyek UAS 13 Kota Palopo.</p>
+
+    <form id="form-tambah-literasi">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="inp-nama">Nama Ruang Literasi *</label>
+          <input class="form-control" id="inp-nama" type="text" required placeholder="Contoh: Taman Baca Pelangi Palopo">
+        </div>
+
+        <div class="form-group">
+          <label for="inp-kategori">Kategori Literasi *</label>
+          <select class="form-control" id="inp-kategori" required>
+            <option value="">-- Pilih Kategori --</option>
+            <option value="Taman Baca/TBM">Taman Baca/TBM</option>
+            <option value="Perpustakaan">Perpustakaan</option>
+            <option value="Pojok Baca Publik">Pojok Baca Publik</option>
+            <option value="Komunitas Literasi">Komunitas Literasi</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inp-kecamatan">Kecamatan (9 Kecamatan Palopo) *</label>
+          <select class="form-control" id="inp-kecamatan" required>
+            <option value="">-- Pilih Kecamatan --</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inp-akses">Akses Kunjungan *</label>
+          <select class="form-control" id="inp-akses" required>
+            <option value="">-- Pilih Status Akses --</option>
+            <option value="Terbuka Umum">Terbuka Umum</option>
+            <option value="Terbuka dengan Jadwal">Terbuka dengan Jadwal</option>
+            <option value="Terbatas Anggota/Civitas">Terbatas Anggota/Civitas</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inp-lat">Latitude (Lintang GPS) *</label>
+          <input class="form-control" id="inp-lat" type="number" step="any" required placeholder="-2.992600">
+        </div>
+
+        <div class="form-group">
+          <label for="inp-lng">Longitude (Bujur GPS) *</label>
+          <input class="form-control" id="inp-lng" type="number" step="any" required placeholder="120.196900">
+        </div>
+
+        <div class="form-group full">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <button class="ab" id="btn-get-gps" type="button">📍 Ambil Lokasi GPS Otomatis</button>
+            <span class="sm" id="gps-status">Klik tombol di samping untuk mendeteksi koordinat lokasi Anda saat ini.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inp-jadwal">Jadwal Operasional *</label>
+          <input class="form-control" id="inp-jadwal" type="text" required placeholder="Contoh: Senin - Jumat, 08.00 - 16.00 WITA">
+        </div>
+
+        <div class="form-group">
+          <label for="inp-foto">URL Foto Suasana (Google Drive / Tautan Gambar)</label>
+          <input class="form-control" id="inp-foto" type="url" placeholder="https://drive.google.com/file/d/...">
+        </div>
+
+        <div class="form-group full">
+          <label for="inp-fokus">Fokus Koleksi / Kegiatan Literasi *</label>
+          <textarea class="form-control" id="inp-fokus" required placeholder="Jelaskan jenis buku atau kegiatan baca yang tersedia..."></textarea>
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <button class="btn b3" type="submit">Simpan Titik Literasi ke Dataset</button>
+      </div>
+      <div class="alert-ok" id="form-literasi-result" style="display:none"></div>
+    </form>
+  </section>
+
+  <!-- BAGIAN B: KUESIONER SYSTEM USABILITY SCALE (SUS) -->
+  <section class="box">
+    <span class="lbl">Bagian B · Evaluasi Antarmuka (UX)</span>
+    <h2>Kuesioner System Usability Scale (SUS)</h2>
+    <p class="sm" style="margin-bottom:16px">Mohon berikan penilaian Anda terhadap kemudahan navigasi dan kenyamanan membaca website ini (Skala 1 = Sangat Tidak Setuju s.d. 5 = Sangat Setuju).</p>
+
+    <form id="form-sus">
+      <div class="form-grid" style="margin-bottom:16px">
+        <div class="form-group">
+          <label for="sus-nama">Nama Responden *</label>
+          <input class="form-control" id="sus-nama" type="text" required placeholder="Nama lengkap / inisial">
+        </div>
+        <div class="form-group">
+          <label for="sus-peran">Kategori Responden *</label>
+          <select class="form-control" id="sus-peran" required>
+            <option value="Mahasiswa">Mahasiswa</option>
+            <option value="Pelajar">Pelajar</option>
+            <option value="Pengelola TBM/Pustakawan">Pengelola TBM / Pustakawan</option>
+            <option value="Masyarakat Umum Palopo">Masyarakat Umum Palopo</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="sus-questions-container"></div>
+
+      <div style="margin-top:16px">
+        <button class="btn b3" type="submit">Hitung &amp; Kirim Penilaian SUS</button>
+      </div>
+      <div class="alert-ok" id="sus-result" style="display:none"></div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="w">
+    <strong>Literasi Palopo 2026</strong> · Direktori Digital &amp; WebGIS Pemetaan Ruang Literasi Kota Palopo
+  </div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
