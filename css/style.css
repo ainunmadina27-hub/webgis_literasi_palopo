@@ -994,16 +994,62 @@ footer{
     --pb: #2e1846;
     --pt: #d8b4fe;
   }
+  :root:not([data-theme="light"]) :is(
+    .card h3,
+    .card .code,
+    .legend,
+    .legend span,
+    .legend b,
+    .panel h3,
+    .panel label,
+    .chart-box h2,
+    .chart-box .h4,
+    main h2,
+    #detail-container h2,
+    #detail-container h3,
+    #detail-container strong,
+    #detail-container .code,
+    #detail-container code,
+    #detail-container b,
+    #detail-container span[style*="color"],
+    #detail-container p.v.co
+  ) {
+    color: #f1f5f9 !important;
+  }
 }
 :root[data-theme="dark"] {
   --pb: #2e1846;
   --pt: #d8b4fe;
+}
+:root[data-theme="dark"] :is(
+  .card h3,
+  .card .code,
+  .legend,
+  .legend span,
+  .legend b,
+  .panel h3,
+  .panel label,
+  .chart-box h2,
+  .chart-box .h4,
+  main h2,
+  #detail-container h2,
+  #detail-container h3,
+  #detail-container strong,
+  #detail-container .code,
+  #detail-container code,
+  #detail-container b,
+  #detail-container span[style*="color"],
+  #detail-container p.v.co
+) {
+  color: #f1f5f9 !important;
 }
 .t-p { 
   background: var(--pb); color: var(--pt); 
 }
 .c-p { 
   background: #6b21a8; 
+}:root[data-theme="dark"] .legend b {
+  color: #f1f5f9 !important;
 }
 
 .stats-4 { 
