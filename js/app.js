@@ -64,6 +64,66 @@
 
     let markersLayer = L.layerGroup().addTo(map);
 
+    let routingControl = null;
+
+window.tampilkanRuteLangsung = function (destLat, destLng, namaTujuan) {
+  if (!navigator.geolocation) {
+    alert("Browser Anda tidak mendukung fitur lokasi (GPS).");
+    return;
+  }
+
+  // 1. Tutup popup agar garis rute tidak tertutup
+  map.closePopup();
+  const countLabel = document.getElementById("map-visible-count");
+  if (countLabel) countLabel.textContent = "Mencari rute menuju " + namaTujuan + "...";
+
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      const userLat = position.coords.latitude;
+      const userLng = position.coords.longitude;
+
+      if (routingControl) {
+        map.removeControl(routingControl);
+      }
+
+      // 2. Gambar rute bergaya Google Maps (garis biru tegas + auto-zoom)
+      routingControl = L.Routing.control({
+        waypoints: [
+          L.latLng(userLat, userLng),
+          L.latLng(destLat, destLng)
+        ],
+        routeWhileDragging: false,
+        showAlternatives: false,
+        addWaypoints: false,
+        fitSelectedRoutes: true, // 👈 otomatis zoom pas ke seluruh rute
+        language: "en",
+        lineOptions: {
+          styles: [
+            { color: "#1d4ed8", weight: 8, opacity: 0.4 },  // bayangan/tepi luar
+            { color: "#2563eb", weight: 5, opacity: 0.95 }  // garis utama biru Google Maps
+          ]
+        },
+        createMarker: function (i, wp) {
+          if (i === 0) {
+            return L.marker(wp.latLng).bindPopup("<strong>Lokasi Anda Saat Ini</strong>");
+          }
+          return null;
+        }
+      })
+      .on("routesfound", function () {
+        if (countLabel) countLabel.textContent = `Rute ke ${namaTujuan} ditampilkan`;
+        const routingBox = document.querySelector(".leaflet-routing-container");
+        if (routingBox) routingBox.classList.add("route-ready");
+      }).addTo(map);
+    },
+    (error) => {
+      alert("Gagal mendapatkan lokasi Anda. Pastikan izin lokasi (GPS) diaktifkan.");
+      console.error(error);
+    },
+    { enableHighAccuracy: false, maximumAge: 60000, timeout: 6000 }
+  );
+};
+
     function renderMarkers(filterCat = "all", filterKec = "") {
       markersLayer.clearLayers();
       const filtered = dataset.filter((item) => {
@@ -103,7 +163,10 @@
             <p><strong>Kecamatan:</strong> ${esc(item.kecamatan)}<br>
             <strong>Akses:</strong> ${esc(item.akses_kunjungan)}<br>
             <strong>Jadwal:</strong> ${esc(item.jadwal_operasional)}</p>
-            <a class="popup-btn" href="detail-literasi.html?id=${encodeURIComponent(item.id_literasi)}">Lihat Detail Ruang &rarr;</a>
+            <div class="popup-actions">
+              <a class="popup-btn" href="detail-literasi.html?id=${encodeURIComponent(item.id_literasi)}">Lihat Detail Ruang &rarr;</a>
+              <button type="button" class="popup-btn popup-btn-route" onclick="tampilkanRuteLangsung(${item.latitude}, ${item.longitude}, '${esc(item.nama_ruang_literasi)}')">Tampilkan Rute di Peta &rarr;</button>
+            </div>
           </div>
         `;
         marker.bindPopup(popupHtml);

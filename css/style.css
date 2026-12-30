@@ -282,6 +282,38 @@ header{
 .c-o{
   background:#a84e14;
 }
+/* === TOMBOL RUTE LANGSUNG DI POPUP === */
+.popup-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.popup-btn-route {
+  background: #0f766e !important;
+  color: #ffffff !important;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  font-family: inherit;
+}
+
+.popup-btn-route:hover {
+  background: #115e59 !important;
+}
+
+.popup-btn-gmaps {
+  background: #1d4ed8 !important;
+  color: #ffffff !important;
+}
+
+.leaflet-routing-container {
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 12px;
+  border-radius: 8px;
+}
 .popup-img {
   width: 100%;
   height: 120px;
@@ -910,6 +942,22 @@ footer{
   background-color: #1b2a82;
   color: white;
   
+}
+/* Sembunyikan total kotak rute sebelum data rute selesai dimuat */
+.leaflet-routing-container {
+  display: none !important;
+  max-height: 240px;
+  overflow-y: auto;
+  font-size: 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: #ffffff;
+  padding: 6px;
+}
+
+/* Baru tampilkan kotak rute jika kelas route-ready ditambahkan */
+.leaflet-routing-container.route-ready {
+  display: block !important;
 }
 @media (max-width:1023px){
   .home-hero{
