@@ -88,8 +88,16 @@
         });
 
         const marker = L.marker([item.latitude, item.longitude], { icon }).addTo(markersLayer);
+        const imgUrl = resolvePhotoUrl(item.url_foto_suasana, item.kategori_literasi);
+        const fallbackUrl = getFallbackImage(item.kategori_literasi);
         const popupHtml = `
           <div class="popup-card">
+          <img src="${esc(imgUrl)}"
+          alt="Foto ${esc(item.nama_ruang_literasi)}"
+          class="popup-img"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+          onerror="this.onerror=null;this.src='${esc(fallbackUrl)}';">
             <span class="badge ${meta.badgeClass}">${esc(item.kategori_literasi)}</span>
             <h4>${esc(item.nama_ruang_literasi)}</h4>
             <p><strong>Kecamatan:</strong> ${esc(item.kecamatan)}<br>
@@ -203,7 +211,7 @@
                 <div class="sm">🕒 ${esc(item.jadwal_operasional)}</div>
                 <div class="acts">
                   <a class="ab p" href="detail-literasi.html?id=${encodeURIComponent(item.id_literasi)}">Lihat Detail</a>
-                  <a class="ab" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${item.latitude},${item.longitude}">Google Maps &rarr;</a>
+                  <a class="ab" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${item.latitude},${item.longitude}">Google Maps &rarr;</a>
                 </div>
               </div>
             </article>
@@ -243,7 +251,7 @@
       const aksesBadge = getAccessBadgeClass(item.akses_kunjungan);
       const imgUrl = resolvePhotoUrl(item.url_foto_suasana, item.kategori_literasi);
       const fallbackUrl = getFallbackImage(item.kategori_literasi);
-      const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${item.latitude},${item.longitude}`;
+      const gmapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${item.latitude},${item.longitude}`;
 
       const heroTitle = document.getElementById("detail-hero-title");
       const heroSub = document.getElementById("detail-hero-sub");
