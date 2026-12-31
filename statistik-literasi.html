@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Dasbor Statistik &amp; Ekspor Dataset — Literasi Palopo</title>
+  <link rel="icon" type="image/png" href="img/logo1.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -11,9 +12,10 @@
 <header>
   <div class="w nav">
     <a class="brand" href="index.html">
-      <span class="logo" aria-hidden="true">📚</span>
+      <img src="img/logo.png" alt="Logo Literasi Palopo" class="brand-logo" width="44" height="44">
       <span>Literasi Palopo</span>
     </a>
+
     <div style="display:flex;align-items:center;gap:6px">
       <nav class="menu" id="mn" aria-label="Menu utama">
         <a href="index.html">Beranda & Peta</a>
@@ -21,7 +23,21 @@
         <a href="statistik-literasi.html" class="on" aria-current="page">Statistik & Ekspor</a>
         <a href="tambah-literasi.html">+ Tambah Titik & Uji SUS</a>
       </nav>
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Ganti tema terang atau gelap" title="Mode Terang/Gelap">🌓</button>
+      
+      <!-- GANTI emotikon bulan separuh dengan tombol switch modern -->
+      <button class="theme-switch" id="theme-toggle" type="button" aria-label="Ganti tema terang atau gelap" title="Mode Terang/Gelap">
+  <span class="switch-thumb">
+    <!-- Ikon Matahari (Light Mode) -->
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+    </svg>
+    <!-- Ikon Bulan (Dark Mode) -->
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </span>
+</button>
       <button class="burger" id="bg" type="button" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
     </div>
   </div>

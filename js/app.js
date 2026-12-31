@@ -92,6 +92,7 @@ window.tampilkanRuteLangsung = function (destLat, destLng, namaTujuan) {
           L.latLng(userLat, userLng),
           L.latLng(destLat, destLng)
         ],
+        show: false,
         routeWhileDragging: false,
         showAlternatives: false,
         addWaypoints: false,
@@ -120,7 +121,7 @@ window.tampilkanRuteLangsung = function (destLat, destLng, namaTujuan) {
       alert("Gagal mendapatkan lokasi Anda. Pastikan izin lokasi (GPS) diaktifkan.");
       console.error(error);
     },
-    { enableHighAccuracy: false, maximumAge: 60000, timeout: 6000 }
+    { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
   );
 };
 

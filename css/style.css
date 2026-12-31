@@ -959,6 +959,88 @@ footer{
 .leaflet-routing-container.route-ready {
   display: block !important;
 }
+/* === LOGO NAVBAR === */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  max-width: 44px;
+  max-height: 44px;
+  object-fit: cover;
+  border-radius: 50%; /* ganti jadi 50% jika ingin berbentuk bulat */
+  display: block;
+  flex-shrink: 0;
+}
+
+/* === TOMBOL SWITCH DARK / LIGHT MODE === */
+.theme-switch {
+  width: 52px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 2px;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  transition: background 0.25s ease;
+  flex-shrink: 0;
+}
+
+.theme-switch:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.switch-thumb {
+  width: 22px;
+  height: 22px;
+  background: #ffffff;
+  color: #f59e0b; /* warna ikon matahari */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.switch-thumb svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Default (Light mode): tampilkan matahari, sembunyikan bulan */
+.icon-moon {
+  display: none;
+}
+
+/* Saat Dark Mode aktif */
+[data-theme="dark"] .switch-thumb,
+body.dark .switch-thumb,
+body.dark-mode .switch-thumb {
+  transform: translateX(24px);
+  background: #1e293b;
+  color: #f8fafc; /* warna ikon bulan */
+}
+
+[data-theme="dark"] .icon-sun,
+body.dark .icon-sun,
+body.dark-mode .icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .icon-moon,
+body.dark .icon-moon,
+body.dark-mode .icon-moon {
+  display: block;
+}
 @media (max-width:1023px){
   .home-hero{
     grid-template-columns:1fr;
@@ -1312,6 +1394,17 @@ textarea.form-control {
   .form-grid { 
     grid-template-columns: 1fr; 
   } 
+}
+/* Sembunyikan panel teks instruksi rute di semua perangkat (HP & Laptop) */
+.leaflet-routing-container,
+.leaflet-routing-container.route-ready,
+.leaflet-routing-alt {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
 }
 .form-group { 
   display: flex; 
