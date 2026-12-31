@@ -67,33 +67,20 @@
     let routingControl = null;
 
 window.tampilkanRuteLangsung = function (destLat, destLng, destName) {
-  const statusEl = document.getElementById("map-visible-count"); // sesuaikan ID jika berbeda di index.html
+  const statusEl = document.getElementById("map-visible-count");
 
   if (!navigator.geolocation) {
     alert("Browser tidak mendukung geolokasi.");
     return;
   }
 
-  // 1. Tampilkan teks "Mencari rute..."
-  if (statusEl) {
-    statusEl.textContent = `Mencari rute menuju ${destName}...`;
-  }
+  if (statusEl) statusEl.textContent = `Mencari lokasi akurat untuk rute ke ${destName}...`;
 
   navigator.geolocation.getCurrentPosition(
     function (pos) {
-      let userLat = pos.coords.latitude;
-      let userLng = pos.coords.longitude;
-
-      const isOutsidePalopo =
-        userLat < -3.3 || userLat > -2.7 || userLng < 119.9 || userLng > 120.5;
-
-      if (isOutsidePalopo) {
-        userLat = -2.9942;
-        userLng = 120.1944;
-        alert(
-          "Lokasi perangkat terdeteksi di luar Palopo (biasanya karena laptop memakai IP jaringan). Titik awal diarahkan ke Pusat Kota Palopo—Anda bisa menggeser pin biru ke lokasi persis Anda."
-        );
-      }
+      const userLat = pos.coords.latitude;
+      const userLng = pos.coords.longitude;
+      const acc = Math.round(pos.coords.accuracy);
 
       if (routingControl) {
         map.removeControl(routingControl);
@@ -115,27 +102,26 @@ window.tampilkanRuteLangsung = function (destLat, destLng, destName) {
         createMarker: function (i, wp) {
           if (i === 0) {
             return L.marker(wp.latLng, { draggable: true })
-              .bindPopup("<b>Lokasi Anda</b><br>Geser pin ini jika titik kurang pas")
+              .bindPopup(
+                `<b>Lokasi Anda</b><br>Akurasi browser: ±${acc} m<br><small>Geser pin ini jika titik kurang pas.</small>`
+              )
               .openPopup();
           }
           return null;
         }
       })
-      // 2. Ubah teks menjadi "Rute ke ... ditampilkan" setelah rute berhasil dimuat
       .on("routesfound", function () {
         if (statusEl) {
-          statusEl.textContent = `Rute ke ${destName} ditampilkan`;
+          statusEl.textContent = `Rute ke ${destName} ditampilkan (akurasi ±${acc} m)`;
         }
       })
       .addTo(map);
     },
     function () {
-      if (statusEl) {
-        statusEl.textContent = "Izin lokasi ditolak.";
-      }
-      alert("Izin lokasi ditolak. Aktifkan lokasi di browser Anda.");
+      if (statusEl) statusEl.textContent = "Izin lokasi ditolak.";
+      alert("Izin lokasi ditolak. Pastikan Location di pengaturan Windows & browser aktif.");
     },
-    { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
+    { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 }
   );
 };
 

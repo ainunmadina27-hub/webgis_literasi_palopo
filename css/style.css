@@ -108,7 +108,11 @@ svg.i{
 header{
   background:var(--navy);
   color:#fff;
-  position:relative;
+  position: sticky;
+  top: 0;
+  z-index: 1500; /* di atas peta Leaflet & elemen lain */
+  
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
 }
 .nav{
   display:flex;
@@ -346,22 +350,16 @@ header{
 .sec{
   padding:34px 0;
 }
-.lab{
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--bar)
-}
+
 .pill{
   display:inline-block;
   background:var(--bar);
   color:#fff;
   border-radius:9px;
-  padding:3px 10px;
+  padding:5px 10px;
   font-weight:700;
   font-size:26px;
-  margin:4px 0 14px;
+  margin:15px 0 20px;
 }
 .pill.s{
   font-size:20px;
@@ -939,7 +937,7 @@ footer{
   padding:22px 0;
   text-align:center;
   font-size:15px;
-  background-color: #1b2a82;
+  background:var(--navy);
   color: white;
   
 }
@@ -1481,4 +1479,166 @@ textarea.form-control {
   font-size: 13px;
   font-weight: 600;
   margin-left: 8px;
+}
+/* Default: sembunyikan bottom nav di layar Laptop/PC */
+.bottom-nav {
+  display: none;
+}
+
+/* === TAMPILAN KHUSUS HP (MAX-WIDTH: 768px) === */
+@media (max-width: 768px) {
+  /* Beri ruang di bawah agar konten terbawah tidak tertutup bottom nav */
+  body {
+    padding-bottom: 76px !important;
+  }
+
+  /* Sembunyikan hamburger & menu dropdown atas */
+  .burger,
+  #bg,
+  header nav.menu,
+  #mn {
+    display: none !important;
+  }
+
+  /* Ruang bernapas pada bagian Hero */
+  .hero {
+    padding: 36px 20px !important;
+  }
+  .hero h1 {
+    font-size: 28px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 14px !important;
+  }
+  .hero p {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    margin-bottom: 22px !important;
+  }
+
+  /* Ruang bernapas pada container & kartu statistik */
+  .w {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .stats,
+  .kpi-grid,
+  .cards {
+    gap: 14px !important;
+    margin-top: 18px !important;
+    margin-bottom: 22px !important;
+  }
+
+  /* Rapikan filter kategori agar bisa di-scroll ke samping 1 baris */
+  .filters,
+  .filter-bar,
+  .chip-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 8px !important;
+    padding-bottom: 8px !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filters::-webkit-scrollbar,
+  .filter-bar::-webkit-scrollbar,
+  .chip-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* === BOTTOM NAVIGATION BAR === */
+  .bottom-nav {
+    display: flex !important;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 66px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    z-index: 1200;
+    justify-content: space-around;
+    align-items: center;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  /* Dukung Dark Mode pada Bottom Nav */
+  [data-theme="dark"] .bottom-nav,
+  body.dark .bottom-nav,
+  body.dark-mode .bottom-nav {
+    background: #0f172a;
+    border-top-color: #334155;
+  }
+
+  .bnav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1;
+    height: 100%;
+    text-decoration: none;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 12px;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+
+  .bnav-item svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .bnav-item.active {
+    color: #1e3a8a; /* warna biru tema Literasi Palopo */
+    font-weight: 700;
+    background: #eff6ff;
+  }
+
+  [data-theme="dark"] .bnav-item,
+  body.dark .bnav-item,
+  body.dark-mode .bnav-item {
+    color: #94a3b8;
+  }
+
+  [data-theme="dark"] .bnav-item.active,
+  body.dark .bnav-item.active,
+  body.dark-mode .bnav-item.active {
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.15);
+  }
+  /* === LAYOUT FILTER KATALOG KHUSUS HP === */
+@media (max-width: 768px) {
+  /* 1. Pembungkus utama */
+  .filter-bar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    align-items: center !important;
+  }
+
+  /* 2. Baris 1 (Kiri): Kotak Pencarian (.search) */
+  .filter-bar .search {
+    order: 1 !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    width: auto !important;
+  }
+
+  /* 3. Baris 1 (Kanan): Tombol Reset (#filter-reset) tetap di samping kotak cari */
+  .filter-bar #filter-reset {
+    order: 2 !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+
+  /* 4. Baris 2: Ketiga dropdown turun ke bawah kotak cari */
+  .filter-bar select {
+    order: 3 !important;
+    flex: 1 1 100% !important;
+    width: 100% !important;
+  }
+}
 }
