@@ -66,60 +66,74 @@
 
     let routingControl = null;
 
-window.tampilkanRuteLangsung = function (destLat, destLng, namaTujuan) {
+window.tampilkanRuteLangsung = function (destLat, destLng, destName) {
+  const statusEl = document.getElementById("map-visible-count"); // sesuaikan ID jika berbeda di index.html
+
   if (!navigator.geolocation) {
-    alert("Browser Anda tidak mendukung fitur lokasi (GPS).");
+    alert("Browser tidak mendukung geolokasi.");
     return;
   }
 
-  // 1. Tutup popup agar garis rute tidak tertutup
-  map.closePopup();
-  const countLabel = document.getElementById("map-visible-count");
-  if (countLabel) countLabel.textContent = "Mencari rute menuju " + namaTujuan + "...";
+  // 1. Tampilkan teks "Mencari rute..."
+  if (statusEl) {
+    statusEl.textContent = `Mencari rute menuju ${destName}...`;
+  }
 
   navigator.geolocation.getCurrentPosition(
-    (position) => {
-      const userLat = position.coords.latitude;
-      const userLng = position.coords.longitude;
+    function (pos) {
+      let userLat = pos.coords.latitude;
+      let userLng = pos.coords.longitude;
+
+      const isOutsidePalopo =
+        userLat < -3.3 || userLat > -2.7 || userLng < 119.9 || userLng > 120.5;
+
+      if (isOutsidePalopo) {
+        userLat = -2.9942;
+        userLng = 120.1944;
+        alert(
+          "Lokasi perangkat terdeteksi di luar Palopo (biasanya karena laptop memakai IP jaringan). Titik awal diarahkan ke Pusat Kota Palopo—Anda bisa menggeser pin biru ke lokasi persis Anda."
+        );
+      }
 
       if (routingControl) {
         map.removeControl(routingControl);
       }
 
-      // 2. Gambar rute bergaya Google Maps (garis biru tegas + auto-zoom)
       routingControl = L.Routing.control({
         waypoints: [
           L.latLng(userLat, userLng),
           L.latLng(destLat, destLng)
         ],
         show: false,
-        routeWhileDragging: false,
-        showAlternatives: false,
         addWaypoints: false,
-        fitSelectedRoutes: true, // 👈 otomatis zoom pas ke seluruh rute
-        language: "en",
+        routeWhileDragging: true,
+        showAlternatives: false,
+        fitSelectedRoutes: true,
         lineOptions: {
-          styles: [
-            { color: "#1d4ed8", weight: 8, opacity: 0.4 },  // bayangan/tepi luar
-            { color: "#2563eb", weight: 5, opacity: 0.95 }  // garis utama biru Google Maps
-          ]
+          styles: [{ color: "#2563eb", opacity: 0.9, weight: 6 }]
         },
         createMarker: function (i, wp) {
           if (i === 0) {
-            return L.marker(wp.latLng).bindPopup("<strong>Lokasi Anda Saat Ini</strong>");
+            return L.marker(wp.latLng, { draggable: true })
+              .bindPopup("<b>Lokasi Anda</b><br>Geser pin ini jika titik kurang pas")
+              .openPopup();
           }
           return null;
         }
       })
+      // 2. Ubah teks menjadi "Rute ke ... ditampilkan" setelah rute berhasil dimuat
       .on("routesfound", function () {
-        if (countLabel) countLabel.textContent = `Rute ke ${namaTujuan} ditampilkan`;
-        const routingBox = document.querySelector(".leaflet-routing-container");
-        if (routingBox) routingBox.classList.add("route-ready");
-      }).addTo(map);
+        if (statusEl) {
+          statusEl.textContent = `Rute ke ${destName} ditampilkan`;
+        }
+      })
+      .addTo(map);
     },
-    (error) => {
-      alert("Gagal mendapatkan lokasi Anda. Pastikan izin lokasi (GPS) diaktifkan.");
-      console.error(error);
+    function () {
+      if (statusEl) {
+        statusEl.textContent = "Izin lokasi ditolak.";
+      }
+      alert("Izin lokasi ditolak. Aktifkan lokasi di browser Anda.");
     },
     { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
   );
