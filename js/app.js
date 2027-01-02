@@ -588,7 +588,7 @@ window.tampilkanRuteLangsung = function (destLat, destLng, destName) {
       });
     }
 
-    formLiterasi.addEventListener("submit", (e) => {
+    formLiterasi.addEventListener("submit", async (e) => {
       e.preventDefault();
       const nextNum = String(getDatasetLiterasi().length + 1).padStart(3, "0");
       const newEntry = {
@@ -607,6 +607,15 @@ window.tampilkanRuteLangsung = function (destLat, destLng, destName) {
       };
 
       addTitikLiterasi(newEntry);
+      try {
+    await fetch("https://formspree.io/f/mbgybajl", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newEntry)
+    });
+  } catch (err) {
+    console.error("Gagal mengirim ke Formspree:", err);
+  }
       const alertBox = document.getElementById("form-literasi-result");
       alertBox.style.display = "block";
       alertBox.innerHTML = `✅ Data <strong>${esc(newEntry.nama_ruang_literasi)}</strong> (${esc(newEntry.id_literasi)}) berhasil disimpan! Data otomatis tampil di <a href="index.html" style="text-decoration:underline">Peta Beranda</a>, <a href="katalog-literasi.html" style="text-decoration:underline">Katalog</a>, dan <a href="statistik-literasi.html" style="text-decoration:underline">Statistik</a>.`;
@@ -655,12 +664,26 @@ window.tampilkanRuteLangsung = function (destLat, destLng, destName) {
     `
     ).join("");
 
-    formSus.addEventListener("submit", (e) => {
+    let isSendingSus = false;
+
+    formSus.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (isSendingSus) return;
+
+      const susRes = document.getElementById("sus-result");
+      const submitBtn = formSus.querySelector('button[type="submit"]');
+      const nama = (document.getElementById("sus-nama")?.value || "").trim();
+      const peran = document.getElementById("sus-peran")?.value || "";
+
       let sum = 0;
       const answers = [];
       for (let i = 1; i <= 10; i++) {
         const checked = formSus.querySelector(`input[name="sus_q${i}"]:checked`);
+        if (!checked) {
+          susRes.style.display = "block";
+          susRes.innerHTML = `⚠️ Mohon lengkapi pernyataan SUS nomor <strong>${i}</strong> terlebih dahulu.`;
+          return;
+        }
         const val = parseInt(checked.value, 10);
         answers.push(val);
         // Rumus baku SUS: item ganjil (skor - 1), item genap (5 - skor)
@@ -670,30 +693,71 @@ window.tampilkanRuteLangsung = function (destLat, destLng, destName) {
           sum += 5 - val;
         }
       }
-      const susScore = sum * 2.5;
+
+      const susScore = Number((sum * 2.5).toFixed(2));
       let grade = "Kurang (Perlu Perbaikan)";
       if (susScore >= 80.3) grade = "Sangat Baik (Grade A — Excellent)";
       else if (susScore >= 68) grade = "Baik / Layak Digunakan (Grade B/C — Above Average)";
       else if (susScore >= 51) grade = "Cukup (Grade D — Marginal)";
 
-      const savedSus = JSON.parse(localStorage.getItem(STORAGE_KEY_SUS) || "[]");
-      savedSus.push({
-        nama: document.getElementById("sus-nama").value.trim(),
-        peran: document.getElementById("sus-peran").value,
-        skor: susScore,
-        jawaban: answers,
-        waktu: new Date().toISOString()
-      });
-      localStorage.setItem(STORAGE_KEY_SUS, JSON.stringify(savedSus));
+      const waktu = new Date().toISOString();
+      const dataSus = {
+        nama_responden: nama || "Anonim",
+        peran_responden: peran,
+        jawaban_sus_1_sampai_10: answers.join(", "),
+        jawaban_sus_array: answers,
+        skor_sus: susScore,
+        kategori_skor: grade,
+        waktu_pengisian: waktu,
+        _subject: `Hasil SUS Literasi Palopo - ${nama || "Anonim"} (${susScore})`
+      };
 
-      const susRes = document.getElementById("sus-result");
-      susRes.style.display = "block";
-      susRes.innerHTML = `
-        🎉 <strong>Terima kasih! Evaluasi SUS Anda telah tercatat.</strong><br>
-        Skor SUS Anda: <strong style="font-size:18px">${susScore.toFixed(1)} / 100</strong> — Kategori: <strong>${grade}</strong>.<br>
-        <small>Total responden uji coba tersimpan di sesi browser ini: ${savedSus.length} responden.</small>
-      `;
-      formSus.reset();
+      isSendingSus = true;
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const res = await fetch("https://formspree.io/f/xpprnjae", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(dataSus)
+        });
+
+        const resultData = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(resultData.error || `HTTP ${res.status}`);
+        }
+
+        const savedSus = JSON.parse(localStorage.getItem(STORAGE_KEY_SUS) || "[]");
+        savedSus.push({
+          nama: dataSus.nama_responden,
+          peran: dataSus.peran_responden,
+          skor: susScore,
+          kategori: grade,
+          jawaban: answers,
+          waktu
+        });
+        localStorage.setItem(STORAGE_KEY_SUS, JSON.stringify(savedSus));
+
+        susRes.style.display = "block";
+        susRes.innerHTML = `
+          🎉 <strong>Terima kasih! Evaluasi SUS Anda berhasil terkirim ke Formspree.</strong><br>
+          Skor SUS Anda: <strong style="font-size:18px">${susScore.toFixed(1)} / 100</strong> — Kategori: <strong>${grade}</strong>.<br>
+          <small>Total responden uji coba tersimpan di sesi browser ini: ${savedSus.length} responden.</small>
+        `;
+        formSus.reset();
+      } catch (err) {
+        console.error("Gagal mengirim hasil SUS ke Formspree:", err);
+        susRes.style.display = "block";
+        susRes.innerHTML = `
+          ❌ <strong>Pengiriman hasil SUS gagal</strong> (${err.message}). Jawaban Anda tetap dipertahankan di form—silakan periksa koneksi/endpoint Formspree lalu coba kirim ulang.
+        `;
+      } finally {
+        isSendingSus = false;
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
   }
 })();
